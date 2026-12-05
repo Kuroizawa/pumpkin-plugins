@@ -37,14 +37,14 @@ also the tag name):
 | Question | Where, in Pumpkin |
 | --- | --- |
 | The WIT as the server sees it | `crates/pumpkin-plugin-wit/v0.1/` |
-| What a host call does | `crates/pumpkin/src/plugin/loader/wasm/` |
-| Where and when an event fires, and what canceling it skips | `crates/pumpkin/src/plugin/api/events/`, then search for where the event is fired |
-| Permission names and defaults | `crates/pumpkin/src/plugin/permissions.rs` |
+| What a host call does | `crates/pumpkin-wasm-host-v0_1/src/` |
+| Where and when an event fires, and what canceling it skips | `crates/pumpkin-core/src/plugin/api/events/`, then search for where the event is fired |
+| Permission names and defaults | `crates/pumpkin-core/src/plugin/permissions.rs` |
 
 Read files at the tag without cloning:
 
 ```sh
-gh api "repos/Pumpkin-MC/Pumpkin/contents/crates/pumpkin/src/plugin/api/events?ref=$RELEASE" --jq '.[].name'
+gh api "repos/Pumpkin-MC/Pumpkin/contents/crates/pumpkin-core/src/plugin/api/events?ref=$RELEASE" --jq '.[].name'
 curl -sL "https://raw.githubusercontent.com/Pumpkin-MC/Pumpkin/$RELEASE/crates/pumpkin-plugin-wit/v0.1/event.wit"
 ```
 

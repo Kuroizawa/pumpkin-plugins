@@ -295,26 +295,26 @@ pnpm --filter @pumpkin-plugins/pumpkin-pie-api test:integration
 <!-- Generated from protocol/session constants, test/release.ts and package.json. Run `pnpm readme`. -->
 
 Global setup downloads the exact
-[PumpkinPIE v0.2.3 release](https://github.com/Rennex07/PumpkinPIE/releases/tag/v0.2.3), never `latest`,
+[PumpkinPIE v0.2.5 release](https://github.com/Rennex07/PumpkinPIE/releases/tag/v0.2.5), never `latest`,
 and verifies its SHA-256 before loading it. The provider and server are resolved before workers start.
-The provider is cached at `.cache/pumpkin-pie/v0.2.3-pumpkin_pie_plugin.wasm`; cached bytes are also
+The provider is cached at `.cache/pumpkin-pie/v0.2.5-pumpkin_pie_plugin.wasm`; cached bytes are also
 verified on every resolution. An interrupted or rejected download never becomes the cached artifact.
 A checksum mismatch fails the run rather than silently selecting another release.
 
 | Provenance | Pin |
 | --- | --- |
 | Provider asset | `pumpkin_pie_plugin.wasm` |
-| Release tag | `v0.2.3` |
-| Provider source commit | [`b7cbb14417b397bca71a36b62efa8caa1ba72354`](https://github.com/Rennex07/PumpkinPIE/tree/b7cbb14417b397bca71a36b62efa8caa1ba72354) |
-| SHA-256 | `04c23e0ce814a461eb07efc3641457b893ad4519a073d6bad3dc5799b4d1e61f` |
+| Release tag | `v0.2.5` |
+| Provider source commit | [`0b6619a6eb58d57a71cdf3fe22f3ac4ba4af1416`](https://github.com/Rennex07/PumpkinPIE/tree/0b6619a6eb58d57a71cdf3fe22f3ac4ba4af1416) |
+| SHA-256 | `316af2c35c30e5727cc39a941bb3697b36626b1ea98b11ee00810b6041307c2c` |
 | Provider license | GPL-3.0-only |
-| Target Pumpkin release | `0.2.0+26.3-26.51` |
-| Target Pumpkin source commit | `204a94ed895f041a845630d5a23c094705a0704e` |
+| Target Pumpkin release | `0.2.2+26.3-26.60` |
+| Target Pumpkin source commit | `224f9f8144ca53a8d0800acb87607d714196e2a6` |
 | Target API artifact | `@pumpkin-plugins/pumpkin-api` v0.1.1 |
 | Workspace tool license | MIT |
 
-The pinned provider's [protocol contract](https://github.com/Rennex07/PumpkinPIE/blob/b7cbb14417b397bca71a36b62efa8caa1ba72354/docs/protocol.md)
-and [wire definitions](https://github.com/Rennex07/PumpkinPIE/blob/b7cbb14417b397bca71a36b62efa8caa1ba72354/crates/pumpkin-pie/src/protocol.rs)
+The pinned provider's [protocol contract](https://github.com/Rennex07/PumpkinPIE/blob/0b6619a6eb58d57a71cdf3fe22f3ac4ba4af1416/docs/protocol.md)
+and [wire definitions](https://github.com/Rennex07/PumpkinPIE/blob/0b6619a6eb58d57a71cdf3fe22f3ac4ba4af1416/crates/pumpkin-pie/src/protocol.rs)
 document the external protocol. No Rust implementation is translated or vendored.
 Provider artifacts stay external and ignored, outside the workspace tool's production exports and shipped source files.
 <!-- docs:end provenance -->

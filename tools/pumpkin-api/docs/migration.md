@@ -16,7 +16,7 @@ Each compatibility entry records the source package version it audits, its suppo
 
 | Source baseline | Pumpkin release | Audited API surface | Details |
 | --- | --- | --- | --- |
-| `@pumpkinmc/pumpkin-api-ts` `v0.1.1` | `0.2.0+26.3-26.51` | 18 runtime exports; 7 public TypeScript types; 44 WIT interfaces; 987 WIT types; 957 operations | [Item-level decisions](../compatibility/v0.1.1.json) |
+| `@pumpkinmc/pumpkin-api-ts` `v0.1.1` | `0.2.2+26.3-26.60` | 18 runtime exports; 7 public TypeScript types; 44 WIT interfaces; 987 WIT types; 957 operations | [Item-level decisions](../compatibility/v0.1.1.json) |
 <!-- docs:end compatibility-matrix -->
 
 The replacement package's npm version and WIT ABI version are separate. The compatibility matrix records the current ABI and the Pumpkin release it was audited against. Make sure the Pumpkin server you target supports that ABI.

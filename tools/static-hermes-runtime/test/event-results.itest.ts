@@ -34,7 +34,7 @@ it('returns mutated and replacement event payloads to Pumpkin', async () => {
         for (const [command, expectedLog, cancelled] of [
             ['hermes-mutate', 'mutated event payload', true],
             ['hermes-replace', 'replaced event payload', true],
-            // The control is not cancelled, so Pumpkin must report it as unknown.
+            // The control is not cancelled, so Pumpkin must report it as unknown, pointing at the input.
             ['hermes-control', 'left event payload unchanged', false],
         ] as const) {
             const fromIndex = server.lines.length;
@@ -46,8 +46,8 @@ it('returns mutated and replacement event payloads to Pumpkin', async () => {
             saveEvidence(probe, command, [`> ${command}`, ...lines]);
             const output = lines.join('\n');
             expect(output).toContain(expectedLog);
-            if (cancelled) expect(output).not.toContain(`Unknown command: ${command}`);
-            else expect(output).toContain(`Unknown command: ${command}`);
+            if (cancelled) expect(output).not.toContain(`${command}<--[HERE]`);
+            else expect(output).toContain(`${command}<--[HERE]`);
         }
         expect(server.errors()).toEqual([]);
     } finally {

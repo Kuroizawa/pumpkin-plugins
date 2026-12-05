@@ -21,12 +21,11 @@ describe('assetName', () => {
         expect(assetName('darwin', 'arm64', true)).toBe('pumpkin-ARM64-macOS');
     });
     it('names only assets with a pinned checksum', () => {
+        // The pinned release publishes no musl builds; musl hosts set PUMPKIN_BIN instead.
         const hosts = [
             ['darwin', 'arm64', false],
             ['linux', 'x64', false],
-            ['linux', 'x64', true],
             ['linux', 'arm64', false],
-            ['linux', 'arm64', true],
             ['win32', 'x64', false],
             ['win32', 'arm64', false],
         ] as const;

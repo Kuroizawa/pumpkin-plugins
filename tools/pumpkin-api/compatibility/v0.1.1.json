@@ -5,7 +5,7 @@
         "version": "0.1.1",
         "archive": "https://github.com/Pumpkin-MC/pumpkin-api-ts/releases/download/v0.1.1/pumpkinmc-pumpkin-api-ts-0.1.1.tgz",
         "integrity": "sha512-FpJjXx05AvLQGVguOnWN6wPfb0mZVfRNiWxYHgiaIYFRQoiRyhqsqemriWsBBmlUlpMqihhd4uJJLpye7rMlpQ==",
-        "pumpkinRelease": "0.2.0+26.3-26.51",
+        "pumpkinRelease": "0.2.2+26.3-26.60",
         "license": "MIT OR Apache-2.0"
     },
     "replacement": {
@@ -17,10 +17,10 @@
     "sourceWit": {
         "repository": "https://github.com/Pumpkin-MC/pumpkin-plugin-wit",
         "branch": "master",
-        "commit": "4d7a501943bb99f0f02a339128833f58ed37d0cc",
+        "commit": "ad9fab4f2aea2206abb3dc864dd338ba45bab7ba",
         "subdirectory": "v0.1"
     },
-    "sourceWitSha256": "111dab16b0475551f23422d5bf734b7900f3030a0f8b33cefde70af10f3ea825",
+    "sourceWitSha256": "e91b8f24ea8e47d4ca98217f31d9784ac8a833bfa4538d6bd0a21853cd8d26fc",
     "defaultExport": false,
     "runtimeExports": [
         {
@@ -9126,9 +9126,9 @@
                 {
                     "name": "chunk-block-entity",
                     "kind": "record",
-                    "signature": "{\"fields\":[{\"name\":\"packed-xz\",\"type\":\"u8\"},{\"name\":\"y\",\"type\":\"s32\"},{\"name\":\"type-id\",\"type\":\"s32\"},{\"name\":\"data\",\"type\":\"string\"}]}",
-                    "decision": "retained",
-                    "migration": "The declaration is unchanged in the locked upstream v0.1 WIT source."
+                    "signature": "{\"fields\":[{\"name\":\"packed-xz\",\"type\":\"u8\"},{\"name\":\"y\",\"type\":\"s32\"},{\"name\":\"type-id\",\"type\":\"s32\"},{\"name\":\"data\",\"type\":\"nbt-tree\"}]}",
+                    "decision": "replaced",
+                    "migration": "`data`: Upstream now passes this NBT as an `nbt-tree` instead of SNBT text. Read and build the NBT tree instead of parsing or writing a string."
                 },
                 {
                     "name": "chunk-heightmaps",
@@ -9973,9 +9973,9 @@
                 {
                     "name": "s-spectate-entity",
                     "kind": "record",
-                    "signature": "{\"fields\":[{\"name\":\"target\",\"type\":\"uuid\"}]}",
-                    "decision": "retained",
-                    "migration": "The declaration is unchanged in the locked upstream v0.1 WIT source."
+                    "signature": "{\"fields\":[{\"name\":\"target\",\"type\":\"s32\"}]}",
+                    "decision": "replaced",
+                    "migration": "`target` is now the entity ID (`s32`) instead of a UUID. Look the entity up by ID."
                 },
                 {
                     "name": "s-swing-arm",
@@ -10260,6 +10260,13 @@
                     "migration": "The declaration is unchanged in the locked upstream v0.1 WIT source."
                 },
                 {
+                    "name": "block-property",
+                    "kind": "record",
+                    "signature": "{\"fields\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"properties\",\"type\":\"nbt-tree\"}]}",
+                    "decision": "added",
+                    "migration": "New upstream record used by `c-start-game`; existing code does not change."
+                },
+                {
                     "name": "build-platform",
                     "kind": "enum",
                     "signature": "{\"values\":[\"unknown\",\"google\",\"ios\",\"osx\",\"amazon\",\"gear-vr\",\"uwp\",\"win32\",\"dedicated\",\"tv-os\",\"sony\",\"nintendo\",\"xbox\",\"windows-phone\",\"linux\"]}",
@@ -10297,9 +10304,9 @@
                 {
                     "name": "c-block-actor-data",
                     "kind": "record",
-                    "signature": "{\"fields\":[{\"name\":\"block-position\",\"type\":\"tuple<s32, s32, s32>\"},{\"name\":\"actor-data-tags\",\"type\":\"string\"}]}",
-                    "decision": "retained",
-                    "migration": "The declaration is unchanged in the locked upstream v0.1 WIT source."
+                    "signature": "{\"fields\":[{\"name\":\"block-position\",\"type\":\"tuple<s32, s32, s32>\"},{\"name\":\"actor-data-tags\",\"type\":\"nbt-tree\"}]}",
+                    "decision": "replaced",
+                    "migration": "`actor-data-tags`: Upstream now passes this NBT as an `nbt-tree` instead of SNBT text. Read and build the NBT tree instead of parsing or writing a string."
                 },
                 {
                     "name": "c-block-event",
@@ -10612,9 +10619,9 @@
                 {
                     "name": "c-start-game",
                     "kind": "record",
-                    "signature": "{\"fields\":[{\"name\":\"entity-id\",\"type\":\"s64\"},{\"name\":\"runtime-entity-id\",\"type\":\"s64\"},{\"name\":\"player-gamemode\",\"type\":\"game-type\"},{\"name\":\"position\",\"type\":\"tuple<f64, f64, f64>\"},{\"name\":\"pitch\",\"type\":\"f32\"},{\"name\":\"yaw\",\"type\":\"f32\"},{\"name\":\"level-settings\",\"type\":\"level-settings\"},{\"name\":\"level-id\",\"type\":\"string\"},{\"name\":\"level-name\",\"type\":\"string\"},{\"name\":\"premium-world-template-id\",\"type\":\"string\"},{\"name\":\"is-trial\",\"type\":\"bool\"},{\"name\":\"rewind-history-size\",\"type\":\"s32\"},{\"name\":\"server-authoritative-block-breaking\",\"type\":\"bool\"},{\"name\":\"current-level-time\",\"type\":\"s64\"},{\"name\":\"enchantment-seed\",\"type\":\"s32\"},{\"name\":\"block-properties-size\",\"type\":\"s32\"},{\"name\":\"multiplayer-correlation-id\",\"type\":\"string\"},{\"name\":\"enable-itemstack-net-manager\",\"type\":\"bool\"},{\"name\":\"server-version\",\"type\":\"string\"},{\"name\":\"compound-id\",\"type\":\"u8\"},{\"name\":\"compound-len\",\"type\":\"s32\"},{\"name\":\"compound-end\",\"type\":\"u8\"},{\"name\":\"block-registry-checksum\",\"type\":\"s64\"},{\"name\":\"world-template-id\",\"type\":\"uuid\"},{\"name\":\"enable-clientside-generation\",\"type\":\"bool\"},{\"name\":\"blocknetwork-ids-are-hashed\",\"type\":\"bool\"},{\"name\":\"server-auth-sounds\",\"type\":\"bool\"},{\"name\":\"server-join-information\",\"type\":\"option<server-join-information>\"},{\"name\":\"telemetry\",\"type\":\"server-telemetry-data\"}]}",
-                    "decision": "retained",
-                    "migration": "The declaration is unchanged in the locked upstream v0.1 WIT source."
+                    "signature": "{\"fields\":[{\"name\":\"entity-id\",\"type\":\"s64\"},{\"name\":\"runtime-entity-id\",\"type\":\"s64\"},{\"name\":\"player-gamemode\",\"type\":\"game-type\"},{\"name\":\"position\",\"type\":\"tuple<f64, f64, f64>\"},{\"name\":\"pitch\",\"type\":\"f32\"},{\"name\":\"yaw\",\"type\":\"f32\"},{\"name\":\"level-settings\",\"type\":\"level-settings\"},{\"name\":\"level-id\",\"type\":\"string\"},{\"name\":\"level-name\",\"type\":\"string\"},{\"name\":\"premium-world-template-id\",\"type\":\"string\"},{\"name\":\"is-trial\",\"type\":\"bool\"},{\"name\":\"rewind-history-size\",\"type\":\"s32\"},{\"name\":\"server-authoritative-block-breaking\",\"type\":\"bool\"},{\"name\":\"current-level-time\",\"type\":\"s64\"},{\"name\":\"enchantment-seed\",\"type\":\"s32\"},{\"name\":\"block-properties\",\"type\":\"list<block-property>\"},{\"name\":\"multiplayer-correlation-id\",\"type\":\"string\"},{\"name\":\"enable-itemstack-net-manager\",\"type\":\"bool\"},{\"name\":\"server-version\",\"type\":\"string\"},{\"name\":\"compound-id\",\"type\":\"u8\"},{\"name\":\"compound-len\",\"type\":\"s32\"},{\"name\":\"compound-end\",\"type\":\"u8\"},{\"name\":\"block-registry-checksum\",\"type\":\"s64\"},{\"name\":\"world-template-id\",\"type\":\"uuid\"},{\"name\":\"enable-clientside-generation\",\"type\":\"bool\"},{\"name\":\"blocknetwork-ids-are-hashed\",\"type\":\"bool\"},{\"name\":\"server-auth-sounds\",\"type\":\"bool\"},{\"name\":\"server-join-information\",\"type\":\"option<server-join-information>\"},{\"name\":\"telemetry\",\"type\":\"server-telemetry-data\"}]}",
+                    "decision": "replaced",
+                    "migration": "Upstream replaced `block-properties-size` with the list `block-properties` of `block-property` records. Read or write the list instead of a count."
                 },
                 {
                     "name": "c-take-item-actor",
@@ -10654,9 +10661,9 @@
                 {
                     "name": "c-update-trade",
                     "kind": "record",
-                    "signature": "{\"fields\":[{\"name\":\"container-id\",\"type\":\"u8\"},{\"name\":\"r-type\",\"type\":\"u8\"},{\"name\":\"size\",\"type\":\"s32\"},{\"name\":\"trader-tier\",\"type\":\"s32\"},{\"name\":\"entity-unique-id\",\"type\":\"s64\"},{\"name\":\"last-trading-player\",\"type\":\"s64\"},{\"name\":\"display-name\",\"type\":\"string\"},{\"name\":\"use-new-trade-screen\",\"type\":\"bool\"},{\"name\":\"using-economy-trade\",\"type\":\"bool\"},{\"name\":\"data\",\"type\":\"string\"}]}",
-                    "decision": "retained",
-                    "migration": "The declaration is unchanged in the locked upstream v0.1 WIT source."
+                    "signature": "{\"fields\":[{\"name\":\"container-id\",\"type\":\"u8\"},{\"name\":\"r-type\",\"type\":\"u8\"},{\"name\":\"size\",\"type\":\"s32\"},{\"name\":\"trader-tier\",\"type\":\"s32\"},{\"name\":\"entity-unique-id\",\"type\":\"s64\"},{\"name\":\"last-trading-player\",\"type\":\"s64\"},{\"name\":\"display-name\",\"type\":\"string\"},{\"name\":\"use-new-trade-screen\",\"type\":\"bool\"},{\"name\":\"using-economy-trade\",\"type\":\"bool\"},{\"name\":\"data\",\"type\":\"nbt-tree\"}]}",
+                    "decision": "replaced",
+                    "migration": "`data`: Upstream now passes this NBT as an `nbt-tree` instead of SNBT text. Read and build the NBT tree instead of parsing or writing a string."
                 },
                 {
                     "name": "chained-subcommand-data",
@@ -10795,13 +10802,6 @@
                     "name": "gathering-join-info",
                     "kind": "record",
                     "signature": "{\"fields\":[{\"name\":\"experience-id\",\"type\":\"uuid\"},{\"name\":\"experience-name\",\"type\":\"string\"},{\"name\":\"experience-world-id\",\"type\":\"uuid\"},{\"name\":\"experience-world-name\",\"type\":\"string\"},{\"name\":\"creator-id\",\"type\":\"string\"},{\"name\":\"unknown-uuid-1\",\"type\":\"uuid\"},{\"name\":\"unknown-uuid-2\",\"type\":\"uuid\"},{\"name\":\"server-id\",\"type\":\"string\"}]}",
-                    "decision": "retained",
-                    "migration": "The declaration is unchanged in the locked upstream v0.1 WIT source."
-                },
-                {
-                    "name": "gg",
-                    "kind": "record",
-                    "signature": "{\"fields\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"id\",\"type\":\"u8\"},{\"name\":\"len\",\"type\":\"s32\"},{\"name\":\"end\",\"type\":\"u8\"}]}",
                     "decision": "retained",
                     "migration": "The declaration is unchanged in the locked upstream v0.1 WIT source."
                 },
@@ -11018,9 +11018,9 @@
                 {
                     "name": "item-stack-wrapper",
                     "kind": "record",
-                    "signature": "{\"fields\":[{\"name\":\"id\",\"type\":\"s32\"},{\"name\":\"stack-size\",\"type\":\"s32\"},{\"name\":\"aux-value\",\"type\":\"s32\"},{\"name\":\"block-runtime-id\",\"type\":\"s32\"},{\"name\":\"nbt-data\",\"type\":\"string\"},{\"name\":\"place-on-blocks\",\"type\":\"list<string>\"},{\"name\":\"destroy-blocks\",\"type\":\"list<string>\"},{\"name\":\"shield-blocking-tick\",\"type\":\"s64\"},{\"name\":\"net-id\",\"type\":\"option<s32>\"}]}",
-                    "decision": "retained",
-                    "migration": "The declaration is unchanged in the locked upstream v0.1 WIT source."
+                    "signature": "{\"fields\":[{\"name\":\"id\",\"type\":\"s32\"},{\"name\":\"stack-size\",\"type\":\"s32\"},{\"name\":\"aux-value\",\"type\":\"s32\"},{\"name\":\"block-runtime-id\",\"type\":\"s32\"},{\"name\":\"nbt-data\",\"type\":\"nbt-tree\"},{\"name\":\"place-on-blocks\",\"type\":\"list<string>\"},{\"name\":\"destroy-blocks\",\"type\":\"list<string>\"},{\"name\":\"shield-blocking-tick\",\"type\":\"s64\"},{\"name\":\"net-id\",\"type\":\"option<s32>\"}]}",
+                    "decision": "replaced",
+                    "migration": "`nbt-data`: Upstream now passes this NBT as an `nbt-tree` instead of SNBT text. Read and build the NBT tree instead of parsing or writing a string."
                 },
                 {
                     "name": "legacy-set-item-slot",
@@ -11067,9 +11067,9 @@
                 {
                     "name": "network-item-descriptor",
                     "kind": "record",
-                    "signature": "{\"fields\":[{\"name\":\"id\",\"type\":\"s32\"},{\"name\":\"stack-size\",\"type\":\"s32\"},{\"name\":\"aux-value\",\"type\":\"s32\"},{\"name\":\"block-runtime-id\",\"type\":\"s32\"},{\"name\":\"nbt-data\",\"type\":\"string\"},{\"name\":\"place-on-blocks\",\"type\":\"list<string>\"},{\"name\":\"destroy-blocks\",\"type\":\"list<string>\"},{\"name\":\"shield-blocking-tick\",\"type\":\"s64\"}]}",
-                    "decision": "retained",
-                    "migration": "The declaration is unchanged in the locked upstream v0.1 WIT source."
+                    "signature": "{\"fields\":[{\"name\":\"id\",\"type\":\"s32\"},{\"name\":\"stack-size\",\"type\":\"s32\"},{\"name\":\"aux-value\",\"type\":\"s32\"},{\"name\":\"block-runtime-id\",\"type\":\"s32\"},{\"name\":\"nbt-data\",\"type\":\"nbt-tree\"},{\"name\":\"place-on-blocks\",\"type\":\"list<string>\"},{\"name\":\"destroy-blocks\",\"type\":\"list<string>\"},{\"name\":\"shield-blocking-tick\",\"type\":\"s64\"}]}",
+                    "decision": "replaced",
+                    "migration": "`nbt-data`: Upstream now passes this NBT as an `nbt-tree` instead of SNBT text. Read and build the NBT tree instead of parsing or writing a string."
                 },
                 {
                     "name": "network-item-stack",
@@ -11158,9 +11158,9 @@
                 {
                     "name": "player-block-action",
                     "kind": "record",
-                    "signature": "{\"fields\":[{\"name\":\"action\",\"type\":\"s32\"},{\"name\":\"block-pos\",\"type\":\"tuple<s32, s32, s32>\"},{\"name\":\"face\",\"type\":\"s32\"}]}",
-                    "decision": "retained",
-                    "migration": "The declaration is unchanged in the locked upstream v0.1 WIT source."
+                    "signature": "{\"fields\":[{\"name\":\"action\",\"type\":\"player-action-type\"},{\"name\":\"block-pos\",\"type\":\"tuple<s32, s32, s32>\"},{\"name\":\"face\",\"type\":\"s32\"}]}",
+                    "decision": "replaced",
+                    "migration": "`action` is now the `player-action-type` enum instead of a raw `s32`. Compare against the enum cases."
                 },
                 {
                     "name": "player-inventory-action",
@@ -12353,9 +12353,9 @@
                 {
                     "name": "block-burn-event-data",
                     "kind": "record",
-                    "signature": "{\"fields\":[{\"name\":\"igniting-block\",\"type\":\"string\"},{\"name\":\"block\",\"type\":\"string\"},{\"name\":\"cancelled\",\"type\":\"bool\"}]}",
-                    "decision": "retained",
-                    "migration": "The declaration is unchanged in the locked upstream v0.1 WIT source."
+                    "signature": "{\"fields\":[{\"name\":\"igniting-block\",\"type\":\"string\"},{\"name\":\"block\",\"type\":\"string\"},{\"name\":\"block-pos\",\"type\":\"block-pos\"},{\"name\":\"target-world\",\"type\":\"world\"},{\"name\":\"cancelled\",\"type\":\"bool\"}]}",
+                    "decision": "replaced",
+                    "migration": "Upstream added `block-pos` and `target-world`. Handlers that only read the existing fields need no change; plugins built against the old record do not load on this Pumpkin release and must be rebuilt."
                 },
                 {
                     "name": "block-can-build-event-data",
@@ -12626,9 +12626,9 @@
                 {
                     "name": "creature-spawn-event-data",
                     "kind": "record",
-                    "signature": "{\"fields\":[{\"name\":\"entity-id\",\"type\":\"s32\"},{\"name\":\"entity-type\",\"type\":\"string\"},{\"name\":\"position\",\"type\":\"position\"},{\"name\":\"target-world\",\"type\":\"world\"},{\"name\":\"spawn-reason\",\"type\":\"string\"},{\"name\":\"cancelled\",\"type\":\"bool\"}]}",
-                    "decision": "retained",
-                    "migration": "The declaration is unchanged in the locked upstream v0.1 WIT source."
+                    "signature": "{\"fields\":[{\"name\":\"entity-id\",\"type\":\"s32\"},{\"name\":\"entity-type\",\"type\":\"string\"},{\"name\":\"position\",\"type\":\"position\"},{\"name\":\"target-world\",\"type\":\"world\"},{\"name\":\"spawn-reason\",\"type\":\"string\"},{\"name\":\"player\",\"type\":\"option<player>\"},{\"name\":\"cancelled\",\"type\":\"bool\"}]}",
+                    "decision": "replaced",
+                    "migration": "Upstream added the optional `player` that caused the spawn. Handlers that only read the existing fields need no change; plugins built against the old record do not load on this Pumpkin release and must be rebuilt."
                 },
                 {
                     "name": "creeper-power-event-data",
@@ -15190,5 +15190,114 @@
             "migration": "Call registerPlugin() in the plugin entry point. Plugins that already do need no change."
         }
     ],
-    "sourceChanges": []
+    "sourceChanges": [
+        {
+            "id": "type:bedrock-packets.block-property",
+            "change": "added",
+            "previousSignature": null,
+            "currentSignature": "record:{\"fields\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"properties\",\"type\":\"nbt-tree\"}]}",
+            "impact": "additive",
+            "decision": "added",
+            "migration": "New upstream record used by `c-start-game`; existing code does not change."
+        },
+        {
+            "id": "type:bedrock-packets.c-block-actor-data",
+            "change": "changed",
+            "previousSignature": "record:{\"fields\":[{\"name\":\"block-position\",\"type\":\"tuple<s32, s32, s32>\"},{\"name\":\"actor-data-tags\",\"type\":\"string\"}]}",
+            "currentSignature": "record:{\"fields\":[{\"name\":\"block-position\",\"type\":\"tuple<s32, s32, s32>\"},{\"name\":\"actor-data-tags\",\"type\":\"nbt-tree\"}]}",
+            "impact": "breaking",
+            "decision": "replaced",
+            "migration": "`actor-data-tags`: Upstream now passes this NBT as an `nbt-tree` instead of SNBT text. Read and build the NBT tree instead of parsing or writing a string."
+        },
+        {
+            "id": "type:bedrock-packets.c-start-game",
+            "change": "changed",
+            "previousSignature": "record:{\"fields\":[{\"name\":\"entity-id\",\"type\":\"s64\"},{\"name\":\"runtime-entity-id\",\"type\":\"s64\"},{\"name\":\"player-gamemode\",\"type\":\"game-type\"},{\"name\":\"position\",\"type\":\"tuple<f64, f64, f64>\"},{\"name\":\"pitch\",\"type\":\"f32\"},{\"name\":\"yaw\",\"type\":\"f32\"},{\"name\":\"level-settings\",\"type\":\"level-settings\"},{\"name\":\"level-id\",\"type\":\"string\"},{\"name\":\"level-name\",\"type\":\"string\"},{\"name\":\"premium-world-template-id\",\"type\":\"string\"},{\"name\":\"is-trial\",\"type\":\"bool\"},{\"name\":\"rewind-history-size\",\"type\":\"s32\"},{\"name\":\"server-authoritative-block-breaking\",\"type\":\"bool\"},{\"name\":\"current-level-time\",\"type\":\"s64\"},{\"name\":\"enchantment-seed\",\"type\":\"s32\"},{\"name\":\"block-properties-size\",\"type\":\"s32\"},{\"name\":\"multiplayer-correlation-id\",\"type\":\"string\"},{\"name\":\"enable-itemstack-net-manager\",\"type\":\"bool\"},{\"name\":\"server-version\",\"type\":\"string\"},{\"name\":\"compound-id\",\"type\":\"u8\"},{\"name\":\"compound-len\",\"type\":\"s32\"},{\"name\":\"compound-end\",\"type\":\"u8\"},{\"name\":\"block-registry-checksum\",\"type\":\"s64\"},{\"name\":\"world-template-id\",\"type\":\"uuid\"},{\"name\":\"enable-clientside-generation\",\"type\":\"bool\"},{\"name\":\"blocknetwork-ids-are-hashed\",\"type\":\"bool\"},{\"name\":\"server-auth-sounds\",\"type\":\"bool\"},{\"name\":\"server-join-information\",\"type\":\"option<server-join-information>\"},{\"name\":\"telemetry\",\"type\":\"server-telemetry-data\"}]}",
+            "currentSignature": "record:{\"fields\":[{\"name\":\"entity-id\",\"type\":\"s64\"},{\"name\":\"runtime-entity-id\",\"type\":\"s64\"},{\"name\":\"player-gamemode\",\"type\":\"game-type\"},{\"name\":\"position\",\"type\":\"tuple<f64, f64, f64>\"},{\"name\":\"pitch\",\"type\":\"f32\"},{\"name\":\"yaw\",\"type\":\"f32\"},{\"name\":\"level-settings\",\"type\":\"level-settings\"},{\"name\":\"level-id\",\"type\":\"string\"},{\"name\":\"level-name\",\"type\":\"string\"},{\"name\":\"premium-world-template-id\",\"type\":\"string\"},{\"name\":\"is-trial\",\"type\":\"bool\"},{\"name\":\"rewind-history-size\",\"type\":\"s32\"},{\"name\":\"server-authoritative-block-breaking\",\"type\":\"bool\"},{\"name\":\"current-level-time\",\"type\":\"s64\"},{\"name\":\"enchantment-seed\",\"type\":\"s32\"},{\"name\":\"block-properties\",\"type\":\"list<block-property>\"},{\"name\":\"multiplayer-correlation-id\",\"type\":\"string\"},{\"name\":\"enable-itemstack-net-manager\",\"type\":\"bool\"},{\"name\":\"server-version\",\"type\":\"string\"},{\"name\":\"compound-id\",\"type\":\"u8\"},{\"name\":\"compound-len\",\"type\":\"s32\"},{\"name\":\"compound-end\",\"type\":\"u8\"},{\"name\":\"block-registry-checksum\",\"type\":\"s64\"},{\"name\":\"world-template-id\",\"type\":\"uuid\"},{\"name\":\"enable-clientside-generation\",\"type\":\"bool\"},{\"name\":\"blocknetwork-ids-are-hashed\",\"type\":\"bool\"},{\"name\":\"server-auth-sounds\",\"type\":\"bool\"},{\"name\":\"server-join-information\",\"type\":\"option<server-join-information>\"},{\"name\":\"telemetry\",\"type\":\"server-telemetry-data\"}]}",
+            "impact": "breaking",
+            "decision": "replaced",
+            "migration": "Upstream replaced `block-properties-size` with the list `block-properties` of `block-property` records. Read or write the list instead of a count."
+        },
+        {
+            "id": "type:bedrock-packets.c-update-trade",
+            "change": "changed",
+            "previousSignature": "record:{\"fields\":[{\"name\":\"container-id\",\"type\":\"u8\"},{\"name\":\"r-type\",\"type\":\"u8\"},{\"name\":\"size\",\"type\":\"s32\"},{\"name\":\"trader-tier\",\"type\":\"s32\"},{\"name\":\"entity-unique-id\",\"type\":\"s64\"},{\"name\":\"last-trading-player\",\"type\":\"s64\"},{\"name\":\"display-name\",\"type\":\"string\"},{\"name\":\"use-new-trade-screen\",\"type\":\"bool\"},{\"name\":\"using-economy-trade\",\"type\":\"bool\"},{\"name\":\"data\",\"type\":\"string\"}]}",
+            "currentSignature": "record:{\"fields\":[{\"name\":\"container-id\",\"type\":\"u8\"},{\"name\":\"r-type\",\"type\":\"u8\"},{\"name\":\"size\",\"type\":\"s32\"},{\"name\":\"trader-tier\",\"type\":\"s32\"},{\"name\":\"entity-unique-id\",\"type\":\"s64\"},{\"name\":\"last-trading-player\",\"type\":\"s64\"},{\"name\":\"display-name\",\"type\":\"string\"},{\"name\":\"use-new-trade-screen\",\"type\":\"bool\"},{\"name\":\"using-economy-trade\",\"type\":\"bool\"},{\"name\":\"data\",\"type\":\"nbt-tree\"}]}",
+            "impact": "breaking",
+            "decision": "replaced",
+            "migration": "`data`: Upstream now passes this NBT as an `nbt-tree` instead of SNBT text. Read and build the NBT tree instead of parsing or writing a string."
+        },
+        {
+            "id": "type:bedrock-packets.gg",
+            "change": "removed",
+            "previousSignature": "record:{\"fields\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"id\",\"type\":\"u8\"},{\"name\":\"len\",\"type\":\"s32\"},{\"name\":\"end\",\"type\":\"u8\"}]}",
+            "currentSignature": null,
+            "impact": "breaking",
+            "decision": "removed",
+            "migration": "Upstream removed this record; `c-start-game` now carries `block-properties` instead. Remove references to it."
+        },
+        {
+            "id": "type:bedrock-packets.item-stack-wrapper",
+            "change": "changed",
+            "previousSignature": "record:{\"fields\":[{\"name\":\"id\",\"type\":\"s32\"},{\"name\":\"stack-size\",\"type\":\"s32\"},{\"name\":\"aux-value\",\"type\":\"s32\"},{\"name\":\"block-runtime-id\",\"type\":\"s32\"},{\"name\":\"nbt-data\",\"type\":\"string\"},{\"name\":\"place-on-blocks\",\"type\":\"list<string>\"},{\"name\":\"destroy-blocks\",\"type\":\"list<string>\"},{\"name\":\"shield-blocking-tick\",\"type\":\"s64\"},{\"name\":\"net-id\",\"type\":\"option<s32>\"}]}",
+            "currentSignature": "record:{\"fields\":[{\"name\":\"id\",\"type\":\"s32\"},{\"name\":\"stack-size\",\"type\":\"s32\"},{\"name\":\"aux-value\",\"type\":\"s32\"},{\"name\":\"block-runtime-id\",\"type\":\"s32\"},{\"name\":\"nbt-data\",\"type\":\"nbt-tree\"},{\"name\":\"place-on-blocks\",\"type\":\"list<string>\"},{\"name\":\"destroy-blocks\",\"type\":\"list<string>\"},{\"name\":\"shield-blocking-tick\",\"type\":\"s64\"},{\"name\":\"net-id\",\"type\":\"option<s32>\"}]}",
+            "impact": "breaking",
+            "decision": "replaced",
+            "migration": "`nbt-data`: Upstream now passes this NBT as an `nbt-tree` instead of SNBT text. Read and build the NBT tree instead of parsing or writing a string."
+        },
+        {
+            "id": "type:bedrock-packets.network-item-descriptor",
+            "change": "changed",
+            "previousSignature": "record:{\"fields\":[{\"name\":\"id\",\"type\":\"s32\"},{\"name\":\"stack-size\",\"type\":\"s32\"},{\"name\":\"aux-value\",\"type\":\"s32\"},{\"name\":\"block-runtime-id\",\"type\":\"s32\"},{\"name\":\"nbt-data\",\"type\":\"string\"},{\"name\":\"place-on-blocks\",\"type\":\"list<string>\"},{\"name\":\"destroy-blocks\",\"type\":\"list<string>\"},{\"name\":\"shield-blocking-tick\",\"type\":\"s64\"}]}",
+            "currentSignature": "record:{\"fields\":[{\"name\":\"id\",\"type\":\"s32\"},{\"name\":\"stack-size\",\"type\":\"s32\"},{\"name\":\"aux-value\",\"type\":\"s32\"},{\"name\":\"block-runtime-id\",\"type\":\"s32\"},{\"name\":\"nbt-data\",\"type\":\"nbt-tree\"},{\"name\":\"place-on-blocks\",\"type\":\"list<string>\"},{\"name\":\"destroy-blocks\",\"type\":\"list<string>\"},{\"name\":\"shield-blocking-tick\",\"type\":\"s64\"}]}",
+            "impact": "breaking",
+            "decision": "replaced",
+            "migration": "`nbt-data`: Upstream now passes this NBT as an `nbt-tree` instead of SNBT text. Read and build the NBT tree instead of parsing or writing a string."
+        },
+        {
+            "id": "type:bedrock-packets.player-block-action",
+            "change": "changed",
+            "previousSignature": "record:{\"fields\":[{\"name\":\"action\",\"type\":\"s32\"},{\"name\":\"block-pos\",\"type\":\"tuple<s32, s32, s32>\"},{\"name\":\"face\",\"type\":\"s32\"}]}",
+            "currentSignature": "record:{\"fields\":[{\"name\":\"action\",\"type\":\"player-action-type\"},{\"name\":\"block-pos\",\"type\":\"tuple<s32, s32, s32>\"},{\"name\":\"face\",\"type\":\"s32\"}]}",
+            "impact": "breaking",
+            "decision": "replaced",
+            "migration": "`action` is now the `player-action-type` enum instead of a raw `s32`. Compare against the enum cases."
+        },
+        {
+            "id": "type:event.block-burn-event-data",
+            "change": "changed",
+            "previousSignature": "record:{\"fields\":[{\"name\":\"igniting-block\",\"type\":\"string\"},{\"name\":\"block\",\"type\":\"string\"},{\"name\":\"cancelled\",\"type\":\"bool\"}]}",
+            "currentSignature": "record:{\"fields\":[{\"name\":\"igniting-block\",\"type\":\"string\"},{\"name\":\"block\",\"type\":\"string\"},{\"name\":\"block-pos\",\"type\":\"block-pos\"},{\"name\":\"target-world\",\"type\":\"world\"},{\"name\":\"cancelled\",\"type\":\"bool\"}]}",
+            "impact": "breaking",
+            "decision": "replaced",
+            "migration": "Upstream added `block-pos` and `target-world`. Handlers that only read the existing fields need no change; plugins built against the old record do not load on this Pumpkin release and must be rebuilt."
+        },
+        {
+            "id": "type:event.creature-spawn-event-data",
+            "change": "changed",
+            "previousSignature": "record:{\"fields\":[{\"name\":\"entity-id\",\"type\":\"s32\"},{\"name\":\"entity-type\",\"type\":\"string\"},{\"name\":\"position\",\"type\":\"position\"},{\"name\":\"target-world\",\"type\":\"world\"},{\"name\":\"spawn-reason\",\"type\":\"string\"},{\"name\":\"cancelled\",\"type\":\"bool\"}]}",
+            "currentSignature": "record:{\"fields\":[{\"name\":\"entity-id\",\"type\":\"s32\"},{\"name\":\"entity-type\",\"type\":\"string\"},{\"name\":\"position\",\"type\":\"position\"},{\"name\":\"target-world\",\"type\":\"world\"},{\"name\":\"spawn-reason\",\"type\":\"string\"},{\"name\":\"player\",\"type\":\"option<player>\"},{\"name\":\"cancelled\",\"type\":\"bool\"}]}",
+            "impact": "breaking",
+            "decision": "replaced",
+            "migration": "Upstream added the optional `player` that caused the spawn. Handlers that only read the existing fields need no change; plugins built against the old record do not load on this Pumpkin release and must be rebuilt."
+        },
+        {
+            "id": "type:java-packets.chunk-block-entity",
+            "change": "changed",
+            "previousSignature": "record:{\"fields\":[{\"name\":\"packed-xz\",\"type\":\"u8\"},{\"name\":\"y\",\"type\":\"s32\"},{\"name\":\"type-id\",\"type\":\"s32\"},{\"name\":\"data\",\"type\":\"string\"}]}",
+            "currentSignature": "record:{\"fields\":[{\"name\":\"packed-xz\",\"type\":\"u8\"},{\"name\":\"y\",\"type\":\"s32\"},{\"name\":\"type-id\",\"type\":\"s32\"},{\"name\":\"data\",\"type\":\"nbt-tree\"}]}",
+            "impact": "breaking",
+            "decision": "replaced",
+            "migration": "`data`: Upstream now passes this NBT as an `nbt-tree` instead of SNBT text. Read and build the NBT tree instead of parsing or writing a string."
+        },
+        {
+            "id": "type:java-packets.s-spectate-entity",
+            "change": "changed",
+            "previousSignature": "record:{\"fields\":[{\"name\":\"target\",\"type\":\"uuid\"}]}",
+            "currentSignature": "record:{\"fields\":[{\"name\":\"target\",\"type\":\"s32\"}]}",
+            "impact": "breaking",
+            "decision": "replaced",
+            "migration": "`target` is now the entity ID (`s32`) instead of a UUID. Look the entity up by ID."
+        }
+    ]
 }

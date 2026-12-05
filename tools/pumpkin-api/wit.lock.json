@@ -2,6 +2,6 @@
     "$schema": "https://raw.githubusercontent.com/filiphsps/pumpkin-plugins/master/tools/pumpkin-api/schemas/upstream-git-pin.schema.json",
     "repository": "https://github.com/Pumpkin-MC/pumpkin-plugin-wit",
     "branch": "master",
-    "commit": "4d7a501943bb99f0f02a339128833f58ed37d0cc",
+    "commit": "ad9fab4f2aea2206abb3dc864dd338ba45bab7ba",
     "subdirectory": "v0.1"
 }

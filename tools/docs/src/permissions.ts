@@ -1,4 +1,4 @@
-/** Every permission Pumpkin 0.2.0 knows, from `crates/pumpkin/src/plugin/permissions.rs`. */
+/** Every permission Pumpkin 0.2.2 knows, from `crates/pumpkin-core/src/plugin/permissions.rs`. */
 export const PUMPKIN_PERMISSIONS = [
     'network.dns',
     'network.tcp',

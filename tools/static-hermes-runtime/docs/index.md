@@ -30,6 +30,6 @@ callback details.
 <!-- docs:begin custom-goal-host-limit -->
 <!-- Generated from tools/test-harness/src/pumpkin-version.ts. Run `pnpm readme`. -->
 
-The pinned Pumpkin host `0.2.0+26.3-26.51` does not start custom WASM AI goals: its eligibility methods return
-`false`, so gameplay does not invoke those callbacks. See the [host implementation](https://github.com/Pumpkin-MC/Pumpkin/blob/0.2.0%2B26.3-26.51/crates/pumpkin/src/plugin/loader/wasm/wasm_host/wit/v0_1/mob.rs).
+The pinned Pumpkin host `0.2.2+26.3-26.60` does not start custom WASM AI goals: its eligibility methods return
+`false`, so gameplay does not invoke those callbacks. See the [host implementation](https://github.com/Pumpkin-MC/Pumpkin/blob/0.2.2%2B26.3-26.60/crates/pumpkin-wasm-host-v0_1/src/mob.rs).
 <!-- docs:end custom-goal-host-limit -->

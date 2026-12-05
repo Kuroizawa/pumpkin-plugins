@@ -4,11 +4,11 @@
     "sourceWit": {
         "repository": "https://github.com/Pumpkin-MC/pumpkin-plugin-wit",
         "branch": "master",
-        "commit": "4d7a501943bb99f0f02a339128833f58ed37d0cc",
+        "commit": "ad9fab4f2aea2206abb3dc864dd338ba45bab7ba",
         "subdirectory": "v0.1"
     },
-    "sourceWitSha256": "111dab16b0475551f23422d5bf734b7900f3030a0f8b33cefde70af10f3ea825",
-    "pumpkinRelease": "0.2.0+26.3-26.51",
+    "sourceWitSha256": "e91b8f24ea8e47d4ca98217f31d9784ac8a833bfa4538d6bd0a21853cd8d26fc",
+    "pumpkinRelease": "0.2.2+26.3-26.60",
     "operationCount": 957,
     "operations": [
         {
